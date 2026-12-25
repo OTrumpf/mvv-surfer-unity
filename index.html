@@ -27,13 +27,16 @@ p { margin: 0; max-width: 32em; color: #c9d0e4; }
   <p id="text" aria-live="polite">Spiel wird geladen …</p>
 </div>
 <script>
+// Unity 6000.7 ruft beim Antippen pausierbare Funktionen an einer Stelle auf, wo JSPI das verbietet: SuspendError auf iPad und iPhone.
+// Ohne JSPI nimmt Unity den Weg, den es für ältere Browser mitbringt. Muss vor dem Ladeprogramm stehen.
+delete WebAssembly.promising; delete WebAssembly.Suspending;
 const seite = document.getElementById("laden"), stand = document.getElementById("stand"), text = document.getElementById("text"), balken = document.getElementById("balken"), spiel = document.getElementById("spiel");
 function fehler(grund) { console.error(grund); seite.classList.remove("weg"); balken.hidden = true; text.textContent = "Das Spiel konnte nicht starten. Lade die Seite neu oder öffne sie am Computer mit einem aktuellen Browser."; }
 const teile = {
   arguments: [],
-  dataUrl: "Build/90f7a886fc11c001d34516ebf27e0059.data.unityweb",
+  dataUrl: "Build/938859143ca1c6d5fbb8525e599d48d1.data.unityweb",
   frameworkUrl: "Build/896baeb3020e684548ed99bc2b283461.framework.js.unityweb",
-  codeUrl: "Build/72e83f990629c4a7375aab623d383aab.wasm.unityweb",
+  codeUrl: "Build/e6ef1bf476df42b6b801f6ee87a53145.wasm.unityweb",
   streamingAssetsUrl: "StreamingAssets",
   companyName: "Surfer",
   productName: "Surfer",
@@ -41,7 +44,7 @@ const teile = {
   devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
   showBanner: (m, art) => { if (art === "error") fehler(m); else console.warn(m); }
 };
-const s = document.createElement("script"); s.src = "Build/a8bb214b61dd9482a966776504af0cb4.loader.js"; s.onerror = () => fehler("Ladeprogramm fehlt");
+const s = document.createElement("script"); s.src = "Build/d16f147cb4584b079be21bb84872a4fc.loader.js"; s.onerror = () => fehler("Ladeprogramm fehlt");
 s.onload = () => createUnityInstance(spiel, teile, p => {
   const n = Math.round(p * 100); stand.style.width = n + "%"; balken.setAttribute("aria-valuenow", n);
   text.textContent = p < 0.9 ? "Spiel wird geladen … " + n + " %" : "Gleich geht’s los …";
