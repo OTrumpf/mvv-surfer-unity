@@ -34,9 +34,9 @@ const seite = document.getElementById("laden"), stand = document.getElementById(
 function fehler(grund) { console.error(grund); seite.classList.remove("weg"); balken.hidden = true; text.textContent = "Das Spiel konnte nicht starten. Lade die Seite neu oder öffne sie am Computer mit einem aktuellen Browser."; }
 const teile = {
   arguments: [],
-  dataUrl: "Build/8bec238bf5830f516f5e61c6d1f28d0a.data.unityweb",
+  dataUrl: "Build/46a2b34db9173fd7fc73bda5691b0376.data.unityweb",
   frameworkUrl: "Build/896baeb3020e684548ed99bc2b283461.framework.js.unityweb",
-  codeUrl: "Build/b780cc3b7b522de09379df2146580445.wasm.unityweb",
+  codeUrl: "Build/24f21c4cbb581532babf2907b8f4a8c1.wasm.unityweb",
   streamingAssetsUrl: "StreamingAssets",
   companyName: "Surfer",
   productName: "Surfer",
@@ -44,7 +44,7 @@ const teile = {
   devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
   showBanner: (m, art) => { if (art === "error") fehler(m); else console.warn(m); }
 };
-const s = document.createElement("script"); s.src = "Build/a9eaa77bd2c88ef3bb8c5a7be9497b32.loader.js"; s.onerror = () => fehler("Ladeprogramm fehlt");
+const s = document.createElement("script"); s.src = "Build/6f8c2db504d61a9cf009a6003c28228f.loader.js"; s.onerror = () => fehler("Ladeprogramm fehlt");
 s.onload = () => createUnityInstance(spiel, teile, p => {
   const n = Math.round(p * 100); stand.style.width = n + "%"; balken.setAttribute("aria-valuenow", n);
   text.textContent = p < 0.9 ? "Spiel wird geladen … " + n + " %" : "Gleich geht’s los …";
